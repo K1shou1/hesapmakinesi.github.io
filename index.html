@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Giriş Sistemi</title>
+</head>
+<body>
+
+<h2>Kayıt Ol</h2>
+
+<input type="text" id="isim" placeholder="Kullanıcı Adı"><br><br>
+
+<input type="password" id="sifre" placeholder="Şifre"><br><br>
+
+<input type="password" id="onay" placeholder="Şifre Tekrar"><br><br>
+
+<button onclick="kayit()">Kaydol</button>
+
+<hr>
+
+<h2>Giriş Yap</h2>
+
+<input type="password" id="girisSifre" placeholder="Şifre"><br><br>
+
+<button onclick="giris()">Giriş Yap</button>
+
+<p id="mesaj"></p>
+
+<div id="hesapMakinesi" style="display:none;">
+    <hr>
+
+    <h2>Hesap Makinesi</h2>
+
+    <select id="islem">
+        <option value="1">Toplama</option>
+        <option value="2">Çıkarma</option>
+        <option value="3">Çarpma</option>
+        <option value="4">Bölme</option>
+        <option value="5">Üs Alma</option>
+        <option value="6">Karekök</option>
+    </select>
+
+    <br><br>
+
+    <input type="number" id="sayi1" placeholder="Birinci Sayı">
+
+    <input type="number" id="sayi2" placeholder="İkinci Sayı">
+
+    <br><br>
+
+    <button onclick="hesapla()">Hesapla</button>
+
+    <p id="sonuc"></p>
+</div>
+
+<script>
+
+let kayitliSifre = "";
+
+function kayit() {
+
+    let sifre = document.getElementById("sifre").value;
+    let onay = document.getElementById("onay").value;
+
+    if (sifre === onay) {
+        kayitliSifre = sifre;
+        document.getElementById("mesaj").innerHTML =
+        "Kayıt başarılı!";
+    } else {
+        document.getElementById("mesaj").innerHTML =
+        "Şifreler eşleşmiyor!";
+    }
+}
+
+function giris() {
+
+    let girilen = document.getElementById("girisSifre").value;
+
+    if (girilen === kayitliSifre) {
+
+        document.getElementById("mesaj").innerHTML =
+        "Giriş başarılı!";
+
+        document.getElementById("hesapMakinesi").style.display =
+        "block";
+
+    } else {
+
+        document.getElementById("mesaj").innerHTML =
+        "Şifre yanlış!";
+    }
+}
+
+function hesapla() {
+
+    let islem = document.getElementById("islem").value;
+
+    let a = Number(document.getElementById("sayi1").value);
+    let b = Number(document.getElementById("sayi2").value);
+
+    let sonuc;
+
+    if (islem == 1)
+        sonuc = a + b;
+
+    else if (islem == 2)
+        sonuc = a - b;
+
+    else if (islem == 3)
+        sonuc = a * b;
+
+    else if (islem == 4)
+        sonuc = (b != 0)
+        ? a / b
+        : "Bir sayı sıfıra bölünemez.";
+
+    else if (islem == 5)
+        sonuc = a ** b;
+
+    else if (islem == 6)
+        sonuc = (a >= 0)
+        ? Math.sqrt(a)
+        : "Negatif sayının karekökü alınamaz.";
+
+    document.getElementById("sonuc").innerHTML =
+    "Sonuç: " + sonuc;
+}
+
+</script>
+
+</body>
+</html>
